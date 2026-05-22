@@ -20,7 +20,7 @@ jobs:
     - name: Build Archive
       run: |
         xcodebuild archive \
-          -project project.pbxproj \
+          -project NotesApp/NotesApp.xcodeproj \
           -scheme NotesApp \
           -archivePath build/NotesApp.xcarchive \
           -sdk iphoneos \
