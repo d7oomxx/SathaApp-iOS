@@ -1,0 +1,117 @@
+name: Build iOS IPA
+
+
+
+on:
+
+  push:
+  
+    branches: [ main ]
+    
+  workflow_dispatch:
+  
+
+
+jobs:
+
+  build:
+  
+    runs-on: macos-latest
+    
+
+
+    steps:
+    
+    - uses: actions/checkout@v3
+    
+
+
+    - name: Set up Xcode
+    
+      uses: maxim-lobanov/setup-xcode@v1
+      
+      with:
+      
+        xcode-version: latest-stable
+        
+
+
+    - name: Build Archive
+    
+      run: |
+      
+        xcodebuild archive \
+        
+          -project project.pbxproj \
+          
+          -scheme NotesApp \
+          
+          -archivePath build/NotesApp.xcarchive \
+          
+          -sdk iphoneos \
+          
+          CODE_SIGNING_ALLOWED=NO \
+          
+          CODE_SIGNING_REQUIRED=NO \
+          
+          CODE_SIGN_IDENTITY="" \
+          
+          CODE_SIGN_ENTITLEMENTS=""
+          
+
+
+    - name: Create IPA
+    
+      run: |
+      
+        mkdir -p Payload
+        
+        cp -r build/NotesApp.xcarchive/Products/Applications/NotesApp.app Payload/
+        
+        zip -r NotesApp.ipa Payload
+        
+
+        
+    - name: Upload IPA
+    
+      uses: actions/upload-artifact@v3
+      
+      with:
+      
+        name: NotesApp-IPA
+        
+        path: NotesApp.ipa
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
