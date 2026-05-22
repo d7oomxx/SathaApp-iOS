@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>مصروفات السطحه 1.2 v1.2</title>
+  <style>
+    :root { --bg: #f4f7f6; --card-bg: #fff; --text: #333; --green: #2ecc71; --red: #e74c3c; --gray: #95a5a6; --light-gray: #ecf0f1; --blue: #3498db; --font: system-ui, -apple-system, sans-serif; } body.dark-mode { --bg: #121212; --card-bg: #1e1e1e; --text: #f5f6fa; --light-gray: #2f3640; --gray: #718093; } body { font-family: var(--font); background: var(--bg); color: var(--text); margin: 0; padding: 0 0 80px 0; transition: background 0.3s, color 0.3s; } .hidden { display: none !important; } .card { background: var(--card-bg); border-radius: 12px; padding: 15px; margin: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); transition: background 0.3s; } h3 { margin-top: 0; border-bottom: 2px solid var(--light-gray); padding-bottom: 8px; font-size: 18px; } input, select, button { width: 100%; padding: 12px; margin-bottom: 12px; border: 1px solid var(--gray); border-radius: 8px; font-family: inherit; font-size: 16px; box-sizing: border-box; background: var(--card-bg); color: var(--text); transition: background 0.3s, color 0.3s; } input:focus, select:focus { outline: 2px solid var(--blue); } button { cursor: pointer; border: none; color: white; font-weight: bold; } .btn-green { background: var(--green); } .btn-red { background: var(--red); } .btn-blue { background: var(--blue); } .btn-outline { background: transparent; color: var(--blue); border: 1px solid var(--blue); } .row-flex { display: flex; gap: 10px; flex-wrap: wrap; } .row-flex > * { flex: 1; margin-bottom: 12px; } .list-item { border-bottom: 1px solid var(--light-gray); padding: 10px 0; display: flex; justify-content: space-between; align-items: center; } .list-item:last-child { border-bottom: none; padding-bottom: 0; } .nav-bar { position: fixed; bottom: 0; width: 100%; background: var(--card-bg); display: flex; justify-content: space-around; padding: 10px 0; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); z-index: 1000; padding-bottom: env(safe-area-inset-bottom, 10px); } .nav-bar button { flex: 1; background: transparent; color: var(--gray); font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 4px; border: none; font-weight: normal; margin-bottom: 0; padding: 5px; } .nav-bar button.active { color: var(--blue); font-weight: bold; } .nav-bar button i { font-size: 20px; font-style: normal; } .quick-amounts { display: flex; gap: 10px; margin-bottom: 12px; } .quick-amounts button { flex: 1; background: var(--light-gray); color: var(--text); padding: 8px; margin: 0; } table { width: 100%; border-collapse: collapse; margin-top: 10px; } th, td { padding: 10px; text-align: right; border-bottom: 1px solid var(--light-gray); } th { background: var(--light-gray); color: var(--text); } .pie-container { display: flex; align-items: center; justify-content: space-around; margin: 20px 0; } .pie-chart { width: 120px; height: 120px; border-radius: 50%; background: conic-gradient(#ecf0f1 100%); } .pie-legend { font-size: 12px; display: flex; flex-direction: column; gap: 5px; } .legend-item { display: flex; align-items: center; gap: 5px; } .legend-color { width: 12px; height: 12px; border-radius: 3px; } .top-header { display: flex; justify-content: space-between; align-items: center; padding: 15px; background: var(--card-bg); margin-bottom: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.02); } .top-header h2 { margin: 0; font-size: 20px; color: var(--blue); } #theme-btn { width: auto; padding: 5px 10px; margin: 0; font-size: 20px; background: transparent; } .paid-debt { opacity: 0.5; text-decoration: line-through; }
+  </style>
+
+<!-- 百度统计 -->
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?272119dae6cce7e3ded69c4a57f828d1";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N13ZH72VV9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-N13ZH72VV9');
+</script>
+</head>
+<body>
+  <div class="top-header">
+    <h2>مصروفات السطحه</h2>
+    <button id="theme-btn" data-action="toggleTheme">🌙</button>
+  </div>
+  <section id="page-home" class="page">
+    <div class="card" id="target-card" style="display:none; margin-bottom: 5px;">
+      <div style="display:flex; justify-content:space-between; font-size:14px; margin-bottom:5px;">
+        <b style="color:var(--text);">الهدف الحالي 🎯</b>
+        <span><span id="target-text" style="color:var(--gray);">0 / 0</span> <b id="target-pct" style="color:var(--blue); font-size:13px; margin-right:5px; direction:ltr; display:inline-block;">0%</b></span>
+      </div>
+      <div style="width:100%; background:var(--light-gray); height:12px; border-radius:6px; overflow:hidden;">
+        <div id="target-bar" style="height:100%; background:var(--green); width:0%; transition:width 0.5s;"></div>
+      </div>
+      <div id="target-msg" style="font-size:11px; color:var(--gray); margin-top:5px; text-align:center;"></div>
+    </div>
+    <div class="card">
+      <h3>إدخال سريع</h3>
+      <input type="text" id="tx-amount" inputmode="decimal" placeholder="المبلغ">
+      <div class="quick-amounts">
+        <button data-action="setAmt" data-val="100">100</button>
+        <button data-action="setAmt" data-val="130">130</button>
+        <button data-action="setAmt" data-val="150">150</button>
+      </div>
+      <input type="date" id="tx-date">
+      <div id="tx-day" style="text-align:center; color:var(--gray); font-size:14px; margin-top:-8px; margin-bottom:12px;"></div>
+      <select id="tx-category"></select>
+      <input type="text" id="tx-note" placeholder="ملاحظة (اختياري)">
+      <div class="row-flex" style="margin-bottom:0;">
+        <button class="btn-green" data-action="addTx" data-type="income_cash" style="font-size:14px; padding:10px;">دخل كاش 💵</button>
+        <button class="btn-green" data-action="addTx" data-type="income_bank" style="font-size:14px; padding:10px;">دخل بنكي 🏦</button>
+        <button class="btn-red" data-action="addTx" data-type="expense" style="font-size:14px; padding:10px;">مصروف 💸</button>
+      </div>
+    </div>
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 2px solid var(--light-gray); padding-bottom: 8px; margin-bottom:12px;">
+        <h3 style="border:none; padding:0; margin:0;" id="tx-list-title">آخر 7 حركات</h3>
+      </div>
+      <input type="text" id="tx-search" placeholder="🔍 بحث في العمليات..." style="margin-bottom:10px;">
+      <div id="tx-list"></div>
+    </div>
+    <div class="card" style="text-align:center;">
+      <h3 style="font-size:15px; margin-bottom:15px; border:none;">ملخص الدورة الحالية</h3>
+      <div style="display:flex; justify-content:space-around; align-items:center; margin-bottom:20px; font-size:14px; background:var(--light-gray); padding:15px; border-radius:8px;">
+        <div style="text-align:center;">الدخل<br><b id="home-tot-inc" style="color:var(--green); font-size:18px;" dir="ltr">0</b>
+          <div style="font-size:11px; color:var(--gray); margin-top:3px; display:flex; flex-direction:column;">
+            <span>💵 كاش: <b id="home-inc-cash" dir="ltr">0</b></span>
+            <span>🏦 بنك: <b id="home-inc-bank" dir="ltr">0</b></span>
+          </div>
+        </div>
+        <div style="text-align:center;">الصرف<br><b id="home-tot-exp" style="color:var(--red); font-size:18px;" dir="ltr">0</b></div>
+        <div style="text-align:center;">الصافي<br><b id="home-net" style="color:var(--blue); font-size:18px;" dir="ltr">0</b></div>
+      </div>
+      <button class="btn-outline" style="border-color:var(--red); color:var(--red);" data-action="closeInventory">إقفال الجرد وبدء دورة جديدة 🔄</button>
+      <div style="font-size:12px; color:var(--gray); margin-top:5px;" id="inventory-date-label">تاريخ بدء الجرد الحالي: <span dir="ltr">الآن</span></div>
+    </div>
+  </section>
+  <section id="page-reports" class="page hidden">
+    <div class="card">
+      <h3>التقارير والإحصائيات</h3>
+      <div class="row-flex">
+        <button class="btn-blue" data-action="report" data-days="1">يومي</button>
+        <button class="btn-blue" data-action="report" data-days="7">7 أيام</button>
+        <button class="btn-blue" data-action="report" data-days="30">30 يوم</button>
+        <button class="btn-blue" data-action="report" data-days="365">سنة</button>
+      </div>
+      <div class="row-flex" style="margin-top:10px;">
+        <input type="date" id="report-start-date" style="margin-bottom:0;" placeholder="من تاريخ">
+        <input type="date" id="report-end-date" style="margin-bottom:0;" placeholder="إلى تاريخ">
+        <button class="btn-outline" data-action="report-custom" style="margin-bottom:0;">بحث بالتاريخ</button>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; margin-top:15px;">
+        <h3 style="font-size:15px; border:none; margin:0;">الرسوم البيانية</h3>
+        <select id="report-chart-type" style="width:auto; margin:0; padding:5px; font-size:14px; background:var(--light-gray); border:none;">
+          <option value="pie-cat">دائري (المصروفات)</option>
+          <option value="bar-cat">أعمدة (المصروفات)</option>
+          <option value="line-trend">خطي (مؤشر الأداء)</option>
+          <option value="bar-trend">أعمدة (مؤشر الأداء)</option>
+        </select>
+      </div>
+      <div id="dynamic-chart-container" style="min-height:180px; margin-bottom:15px; display:flex; flex-direction:column; justify-content:center;"></div>
+      <div style="display:flex; justify-content:space-around; align-items:center; margin-top:15px; background:var(--light-gray); padding:10px; border-radius:8px;">
+        <div style="text-align:center;">إجمالي الدخل<br><b style="color:var(--green); font-size:18px;" id="report-total-inc" dir="ltr">0.00</b></div>
+        <div style="text-align:center;">صافي الربح<br><b style="color:var(--blue); font-size:18px;" id="report-net" dir="ltr">0.00</b></div>
+      </div>
+    </div>
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 2px solid var(--light-gray); padding-bottom: 8px; margin-bottom:12px;">
+        <h3 style="border:none; padding:0; margin:0;">سجل العمليات 📜 <span id="all-tx-count" style="font-size:12px;color:var(--gray)"></span></h3>
+        <button class="btn-green" data-action="exportCSV" style="width:auto; margin:0; padding:5px 10px; font-size:13px;">تصدير CSV 📊</button>
+      </div>
+      <select id="all-tx-sort" style="margin-bottom:10px;">
+        <option value="date-desc">الترتيب: الأحدث أولاً</option>
+        <option value="date-asc">الترتيب: الأقدم أولاً</option>
+        <option value="amount-desc">الترتيب: الأعلى مبلغاً</option>
+        <option value="amount-asc">الترتيب: الأقل مبلغاً</option>
+      </select>
+      <div id="all-tx-list"></div>
+    </div>
+  </section>
+  <section id="page-dist" class="page hidden">
+    <div class="card" style="margin-bottom: 5px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+        <h3 style="border:none; margin:0; font-size:15px;">تصفية الأرباح والتوزيعات بالتاريخ</h3>
+      </div>
+      <div class="row-flex" style="margin-bottom:0;">
+        <input type="date" id="dist-start-date" style="margin-bottom:0;" placeholder="من">
+        <input type="date" id="dist-end-date" style="margin-bottom:0;" placeholder="إلى">
+      </div>
+      <div class="row-flex" style="margin-top:10px; margin-bottom:0;">
+        <button class="btn-blue" data-action="filterDist" style="margin-bottom:0;">بحث</button>
+        <button class="btn-outline" data-action="clearDistFilter" style="margin-bottom:0; color:var(--gray); border-color:var(--gray);">عرض كل الأوقات</button>
+      </div>
+    </div>
+    <div class="card" style="text-align:center; font-size:16px; display:flex; justify-content:space-around;">
+      <div>إجمالي الدخل:<br><span dir="ltr" id="dist-total-inc" style="color:var(--green); font-size:18px;">0</span></div>
+      <div>صافي الربح:<br><span dir="ltr" id="dist-total-net" style="color:var(--blue); font-size:18px;">0</span></div>
+    </div>
+    <div class="card" style="display:flex; justify-content:space-around; text-align:center; font-size:14px;">
+      <div>إجمالي الموزع:<br><b id="dist-total-given" dir="ltr" style="color:var(--red)">0</b></div>
+      <div>المتبقي للتوزيع:<br><b id="dist-remaining" dir="ltr" style="color:var(--blue)">0</b></div>
+    </div>
+    <div class="card">
+      <h3>إدارة الأشخاص</h3>
+      <div style="display:flex; gap:10px;">
+        <input type="text" id="new-person" placeholder="اسم الشخص" style="margin:0;">
+        <button class="btn-blue" data-action="addPerson" style="width:80px; margin:0;">إضافة</button>
+      </div>
+      <table id="dist-people-table"></table>
+    </div>
+    <div class="card">
+      <h3>توزيع جديد</h3>
+      <select id="dist-person-select"></select>
+      <input type="text" id="dist-amount" inputmode="decimal" placeholder="المبلغ">
+      <input type="date" id="dist-date">
+      <input type="text" id="dist-note" placeholder="ملاحظة (اختياري)">
+      <button class="btn-green" data-action="addDist">توزيع المبلغ</button>
+    </div>
+    <div class="card">
+      <h3>سجل التوزيعات</h3>
+      <div id="dist-list"></div>
+    </div>
+  </section>
+  <section id="page-debts" class="page hidden">
+    <div class="card">
+      <h3>الديون الصافية (الغير مسددة)</h3>
+      <table id="debts-net-table"></table>
+    </div>
+    <div class="card">
+      <h3>إضافة دين جديد</h3>
+      <select id="debt-type">
+        <option value="owed_to_me">💵 دين لي (شخص مدين لي)</option>
+        <option value="owed_by_me">💳 دين علي (أنا مدين لشخص)</option>
+      </select>
+      <input type="text" id="debt-party" placeholder="اسم الطرف الآخر (مثل: أحمد)">
+      <input type="text" id="debt-amount" inputmode="decimal" placeholder="المبلغ">
+      <input type="date" id="debt-date">
+      <input type="text" id="debt-note" placeholder="تفاصيل (اختياري)">
+      <button class="btn-blue" data-action="addDebt">تسجيل الدين</button>
+    </div>
+    <div class="card">
+      <h3>حركة الديون</h3>
+      <div id="debts-list"></div>
+    </div>
+  </section>
+
+  <section id="page-wallet" class="page hidden">
+    <div class="card" style="text-align:center;">
+      <h3 style="border:none; margin-bottom:5px;">إجمالي الرصيد الكلي</h3>
+      <p style="font-size:12px; color:var(--gray); margin-top:0;">(الكاش + جميع البنوك)</p>
+      <b id="wallet-total" style="font-size:26px; color:var(--blue);" dir="ltr">0</b>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 2px solid var(--light-gray); padding-bottom: 8px; margin-bottom:12px;">
+        <h3 style="border:none; padding:0; margin:0;">الكاش (النقود الورقية) 💵</h3>
+        <button class="btn-outline" data-action="editCashBal" style="width:auto; padding:5px 10px; margin:0; font-size:13px;">تعديل الرصيد ✎</button>
+      </div>
+      <div style="font-size:20px; text-align:center; margin-bottom:15px;">الرصيد: <b id="wallet-cash-bal" dir="ltr" style="color:var(--green)">0</b></div>
+
+      <button class="btn-blue" data-action="toggleDepositForm" style="margin-bottom:0;">إيداع في البنك 🏦</button>
+      <div id="deposit-form" class="hidden" style="margin-top:10px; background:var(--light-gray); padding:10px; border-radius:8px; border:1px solid var(--gray);">
+        <p style="font-size:13px; margin-top:0;">اختر البنك الذي قمت بالإيداع فيه:</p>
+        <select id="deposit-bank" style="margin-bottom:10px;"></select>
+        <input type="text" id="deposit-amount" inputmode="decimal" placeholder="المبلغ المودع" style="margin-bottom:10px;">
+        <button class="btn-green" data-action="execDeposit" style="margin-bottom:0;">تأكيد الإيداع</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>حسابات البنوك 🏦</h3>
+      <div id="wallet-banks-list"></div>
+      <div style="display:flex; gap:10px; margin-top:15px;">
+        <input type="text" id="new-bank-name" placeholder="اسم البنك الجديد" style="margin:0;">
+        <button class="btn-green" data-action="addBank" style="width:80px; margin:0;">إضافة</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>تحويل بين الحسابات 🔄</h3>
+      <p style="font-size:12px; color:var(--gray); margin-top:0;">لتحويل الأموال بين البنوك أو من وإلى الكاش.</p>
+      <div style="display:flex; gap:10px; margin-bottom:10px;">
+        <select id="transfer-from" style="margin:0;"></select>
+        <span style="display:flex; align-items:center;">إلى</span>
+        <select id="transfer-to" style="margin:0;"></select>
+      </div>
+      <input type="text" id="transfer-amount" inputmode="decimal" placeholder="المبلغ">
+      <button class="btn-blue" data-action="execTransfer" style="margin-bottom:0;">تنفيذ التحويل</button>
+    </div>
+  </section>
+  <section id="page-settings" class="page hidden">
+    <div class="card">
+      <h3>سجل الجرودات السابقة (الأرشيف) 📁</h3>
+      <p style="font-size:12px; color:var(--gray); margin-top:0;">الجرودات التي تم إقفالها لحفظ أرقامها.</p>
+      <div id="cycles-list"></div>
+    </div>
+    <div class="card">
+      <h3>إدارة التصنيفات 🏷️</h3>
+      <div style="display:flex; gap:10px; margin-bottom:10px;">
+        <input type="text" id="new-cat-setting" placeholder="تصنيف جديد" style="margin:0;">
+        <button class="btn-blue" data-action="addCatSetting" style="width:80px; margin:0;">إضافة</button>
+      </div>
+      <div id="cats-list"></div>
+    </div>
+    <div class="card">
+      <h3>الهدف المالي (Target) 🎯</h3>
+      <p style="font-size:12px; color:var(--gray); margin-top:0;">حدد هدفك للدخل في الدورة الحالية لمتابعة إنجازك.</p>
+      <div style="display:flex; gap:10px;">
+        <input type="text" id="target-amount" inputmode="decimal" placeholder="المبلغ المستهدف (مثال: 2000)" style="margin:0;">
+        <button class="btn-blue" data-action="saveTarget" style="width:80px; margin:0;">حفظ</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>نسخ احتياطي واستعادة 💾</h3>
+      <p style="font-size:14px; color:var(--gray);">حمل نسخة من بياناتك لحمايتها، أو استرجعها لاحقاً.</p>
+      <button class="btn-green" data-action="backup">تصدير كملف النسخة الاحتياطية</button>
+      <input type="file" id="restore-file" style="display:none;" accept=".json">
+      <button class="btn-red" data-action="restoreClick">استعادة بيانات من ملف</button>
+    </div>
+  </section>
+
+  <div class="nav-bar">
+    <button data-action="nav" data-target="page-home" class="active"><i>🏠</i>الرئيسية</button>
+    <button data-action="nav" data-target="page-reports"><i>📊</i>التقارير</button>
+    <button data-action="nav" data-target="page-dist"><i>🤝</i>التوزيع</button>
+    <button data-action="nav" data-target="page-debts"><i>📒</i>الديون</button>
+    <button data-action="nav" data-target="page-wallet"><i>💰</i>المحفظة</button>
+    <button data-action="nav" data-target="page-settings"><i>⚙️</i>إعدادات</button>
+  </div>
+
+  <script>
+    // تحديث قاعدة البيانات المبدئية لإضافة المحفظة
+    let data = JSON.parse(localStorage.getItem('towTruckData')) || { 
+      transactions: [], categories: ['بقالة', 'مطاعم', 'وقود', 'صيانة', 'أخرى'], 
+      distributions: [], people: ['المدير'], debts: [], 
+      inventoryTs: 0, inventoryCycles: [], target: 0,
+      wallet: { cash: 0, banks: [] }
+    };
+    if(data.inventoryTs === undefined) data.inventoryTs = 0;
+    if(data.inventoryCycles === undefined) data.inventoryCycles = [];
+    if(data.target === undefined) data.target = 0;
+    if(!data.wallet) data.wallet = { cash: 0, banks: [] };
+
+    const save = () => { localStorage.setItem('towTruckData', JSON.stringify(data)); render(); };
+    const escapeHTML = (str) => str ? String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') : '';
+    const applyTheme = (isDark) => {
+      document.body.classList.toggle('dark-mode', isDark);
+      document.getElementById('theme-btn').textContent = isDark ? '☀️' : '🌙';
+    };
+    let isDarkMode = localStorage.getItem('towTruckTheme') === 'dark';
+    applyTheme(isDarkMode);
+    const genId = () => Date.now().toString(36) + Math.random().toString(36).substr(2);
+    const getToday = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+    const getDayName = (dateStr) => { const d = new Date(dateStr); return isNaN(d) ? '' : d.toLocaleDateString('ar-SA', {weekday: 'long'}); };
+    const parseNum = (str) => {
+      if(!str) return 0;
+      let s = str.toString().replace(/٫/g, '.').replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632);
+      let n = parseFloat(s); return isNaN(n) ? 0 : n;
+    };
+    const fmt = (num, dec=2) => Number(num).toLocaleString('en-US', {minimumFractionDigits: dec, maximumFractionDigits: dec});
+    ['tx-date', 'dist-date', 'debt-date'].forEach(id => document.getElementById(id).value = getToday());
+    document.getElementById('tx-date').addEventListener('input', e => document.getElementById('tx-day').textContent = getDayName(e.target.value));
+    document.getElementById('tx-day').textContent = getDayName(getToday());
+    const formatTime = (ts) => {
+      if (!ts) return '';
+      return new Date(ts).toLocaleTimeString('ar-SA', { hour: 'numeric', minute: '2-digit' });
+    };
+    const generateTxHtml = (tx) => `
+      <div class="list-item">
+        <div>
+          <div style="color:var(--${tx.type.includes('income')?'green':'red'}); font-weight:bold;">${escapeHTML(tx.type.includes('income') ? (tx.type==='income_bank'?'دخل بنكي':(tx.type==='income_cash'?'دخل كاش':'دخل')) : tx.category)} - ${fmt(tx.amount)}</div>
+          <div style="font-size:12px;color:var(--gray);">
+            ${tx.date} (${getDayName(tx.date)}) ${tx.timestamp ? ' ⏰ ' + formatTime(tx.timestamp) : ''}
+            ${tx.note ? '- ' + escapeHTML(tx.note) : ''}
+          </div>
+        </div>
+        <div style="display:flex; gap:5px; align-items:center;">
+          <button class="btn-outline" style="width:35px; padding:5px; margin:0;" data-action="editTx" data-id="${tx.id}">✎</button>
+          <button class="btn-red" style="width:35px; padding:5px; margin:0;" data-action="delTx" data-id="${tx.id}">🗑️</button>
+        </div>
+      </div>
+    `;
+    const render = () => {
+      document.getElementById('tx-category').innerHTML = data.categories.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('');
+      let sVal = document.getElementById('tx-search').value.trim().toLowerCase();
+      let sortedTxHome = [...data.transactions].sort((a,b) => {
+        let tsA = a.timestamp || new Date(a.date).getTime();
+        let tsB = b.timestamp || new Date(b.date).getTime();
+        return tsB - tsA;
+      });
+      if(sVal) {
+        sortedTxHome = sortedTxHome.filter(t => (t.note && t.note.toLowerCase().includes(sVal)) || t.category.toLowerCase().includes(sVal) || t.amount.toString().includes(sVal));
+        document.getElementById('tx-list-title').textContent = `نتائج البحث (${sortedTxHome.length})`;
+      } else {
+        sortedTxHome = sortedTxHome.slice(0, 7);
+        document.getElementById('tx-list-title').textContent = 'آخر 7 حركات';
+      }
+      document.getElementById('tx-list').innerHTML = sortedTxHome.map(generateTxHtml).join('');
+      let sortedTxAll = [...data.transactions];
+      let sortMode = document.getElementById('all-tx-sort') ? document.getElementById('all-tx-sort').value : 'date-desc';
+      sortedTxAll.sort((a,b) => {
+        let tsA = a.timestamp || new Date(a.date).getTime();
+        let tsB = b.timestamp || new Date(b.date).getTime();
+        if(sortMode === 'date-desc') return tsB - tsA;
+        if(sortMode === 'date-asc') return tsA - tsB;
+        if(sortMode === 'amount-desc') return b.amount - a.amount;
+        if(sortMode === 'amount-asc') return a.amount - b.amount;
+        return tsB - tsA;
+      });
+      document.getElementById('all-tx-count').textContent = `(${sortedTxAll.length} عملية)`;
+      document.getElementById('all-tx-list').innerHTML = sortedTxAll.length > 0 ? sortedTxAll.map(generateTxHtml).join('') : '<div style="color:var(--gray);text-align:center;padding:10px;">لا توجد عمليات مسجلة</div>';
+      let invTs = data.inventoryTs || 0;
+      let activeTx = data.transactions.filter(t => (t.timestamp || new Date(t.date).getTime()) >= invTs);
+      const homeTotInc = activeTx.filter(t=>t.type.includes('income')).reduce((s,t)=>s+t.amount, 0);
+      const homeTotIncCash = activeTx.filter(t=>t.type==='income_cash' || t.type==='income').reduce((s,t)=>s+t.amount, 0);
+      const homeTotIncBank = activeTx.filter(t=>t.type==='income_bank').reduce((s,t)=>s+t.amount, 0);
+      const homeTotExp = activeTx.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount, 0);
+      const homeNet = homeTotInc - homeTotExp;
+      if(document.getElementById('home-tot-inc')) document.getElementById('home-tot-inc').textContent = fmt(homeTotInc);
+      if(document.getElementById('home-inc-cash')) document.getElementById('home-inc-cash').textContent = fmt(homeTotIncCash);
+      if(document.getElementById('home-inc-bank')) document.getElementById('home-inc-bank').textContent = fmt(homeTotIncBank);
+      if(document.getElementById('home-tot-exp')) document.getElementById('home-tot-exp').textContent = fmt(homeTotExp);
+      if(document.getElementById('home-net')) document.getElementById('home-net').textContent = fmt(homeNet);
+      if(document.getElementById('inventory-date-label')) document.getElementById('inventory-date-label').innerHTML = invTs ? `تاريخ بدء الجرد الحالي: <span dir="ltr">${new Date(invTs).toLocaleString('ar-SA')}</span>` : 'لم يتم إقفال الجرد مسبقاً';
+      if(data.target > 0) {
+        document.getElementById('target-card').style.display = 'block';
+        document.getElementById('target-amount').value = data.target;
+        let pct = Math.min((homeTotInc / data.target) * 100, 100);
+        document.getElementById('target-text').textContent = `${fmt(homeTotInc, 0)} / ${fmt(data.target, 0)}`;
+        document.getElementById('target-pct').textContent = `${Math.floor(pct)}%`;
+        document.getElementById('target-bar').style.width = pct + '%';
+        if(pct >= 100) {
+          document.getElementById('target-bar').style.background = 'var(--blue)';
+          document.getElementById('target-msg').textContent = '🎉 مبروك! لقد حققت هدفك لهذه الدورة.';
+        } else {
+          document.getElementById('target-bar').style.background = 'var(--green)';
+          document.getElementById('target-msg').textContent = `باقي ${fmt(data.target - homeTotInc, 0)} ريال للوصول للهدف 🚀`;
+        }
+      } else {
+        document.getElementById('target-card').style.display = 'none';
+      }
+      let distCutStart = window.distStart ? new Date(window.distStart).setHours(0,0,0,0) : 0;
+      let distCutEnd = window.distEnd ? new Date(window.distEnd).setHours(23,59,59,999) : new Date('2099-01-01').getTime();
+      let distActiveTx = data.transactions.filter(t => {
+        let ts = t.timestamp || new Date(t.date).getTime();
+        return ts >= distCutStart && ts <= distCutEnd;
+      });
+      let distActiveDist = data.distributions.filter(d => {
+        let ts = d.timestamp || new Date(d.date).getTime() + 86399000;
+        return ts >= distCutStart && ts <= distCutEnd;
+      });
+      const distTotInc = distActiveTx.filter(t=>t.type.includes('income')).reduce((s,t)=>s+t.amount, 0);
+      const distTotExp = distActiveTx.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount, 0);
+      const distNet = distTotInc - distTotExp;
+      const distTotGiven = distActiveDist.reduce((s,d)=>s+d.amount, 0);
+      if(document.getElementById('dist-total-inc')) document.getElementById('dist-total-inc').textContent = fmt(distTotInc);
+      if(document.getElementById('dist-total-net')) document.getElementById('dist-total-net').textContent = fmt(distNet);
+      if(document.getElementById('dist-total-given')) document.getElementById('dist-total-given').textContent = fmt(distTotGiven);
+      if(document.getElementById('dist-remaining')) {
+        document.getElementById('dist-remaining').textContent = fmt(distNet - distTotGiven);
+        document.getElementById('dist-remaining').style.color = (distNet - distTotGiven) < 0 ? 'var(--red)' : 'var(--text)';
+      }
+      document.getElementById('dist-people-table').innerHTML = `<tr><th>الاسم</th><th>المستلم</th><th></th></tr>` +
+        data.people.map(p => `<tr><td>${escapeHTML(p)}</td><td dir="ltr">${fmt(distActiveDist.filter(d=>d.person===p).reduce((s,d)=>s+d.amount,0))}</td><td style="width:40px;"><button class="btn-red" style="padding:5px;margin:0;" data-action="delPerson" data-name="${escapeHTML(p)}">🗑️</button></td></tr>`).join('');
+      document.getElementById('dist-person-select').innerHTML = data.people.map(p=>`<option value="${escapeHTML(p)}">${escapeHTML(p)}</option>`).join('');
+      document.getElementById('dist-list').innerHTML = [...distActiveDist].sort((a,b)=>new Date(b.date)-new Date(a.date)).map(d => `
+        <div class="list-item">
+          <div><div><b>${escapeHTML(d.person)}</b> - <span dir="ltr">${fmt(d.amount)}</span></div><div style="font-size:12px;color:var(--gray);">${d.date} ${d.note?'- '+escapeHTML(d.note):''}</div></div>
+          <div style="display:flex; gap:5px;"><button class="btn-outline" style="width:35px;padding:5px;margin:0;" data-action="editDist" data-id="${d.id}">✎</button><button class="btn-red" style="width:35px;padding:5px;margin:0;" data-action="delDist" data-id="${d.id}">🗑️</button></div>
+        </div>`).join('');
+      let netDebts = {};
+      data.debts.filter(d=>!d.paid).forEach(d => {
+        if(!netDebts[d.party]) netDebts[d.party] = { me:0, them:0 };
+        if(d.type === 'owed_to_me') netDebts[d.party].me += d.amount; else netDebts[d.party].them += d.amount;
+      });
+      document.getElementById('debts-net-table').innerHTML = `<tr><th>الطرف</th><th>لي</th><th>علي</th><th>الصافي</th></tr>` +
+        Object.keys(netDebts).map(p => { let n = netDebts[p].me - netDebts[p].them; return `<tr><td>${escapeHTML(p)}</td><td dir="ltr">${fmt(netDebts[p].me,0)}</td><td dir="ltr">${fmt(netDebts[p].them,0)}</td><td dir="ltr" style="color:var(--${n>=0?'green':'red'})">${fmt(n,0)}</td></tr>`; }).join('');
+      document.getElementById('debts-list').innerHTML = [...data.debts].sort((a,b)=>new Date(b.date)-new Date(a.date)).map(d => `
+        <div class="list-item ${d.paid?'paid-debt':''}">
+          <div><div style="color:var(--${d.type==='owed_to_me'?'green':'red'})">${d.type==='owed_to_me'?'لي':'علي'}: <b>${escapeHTML(d.party)}</b> - <span dir="ltr">${fmt(d.amount)}</span></div><div style="font-size:12px;color:var(--gray);">${d.date} ${d.note?'- '+escapeHTML(d.note):''}</div></div>
+          <div style="display:flex; gap:5px; align-items:center;"><button class="btn-outline" style="width:35px;padding:5px;margin:0;color:var(--${d.paid?'green':'gray'});border-color:currentcolor" data-action="toggleDebt" data-id="${d.id}">${d.paid?'✅':'○'}</button><button class="btn-outline" style="width:35px;padding:5px;margin:0;" data-action="editDebt" data-id="${d.id}">✎</button><button class="btn-red" style="width:35px;padding:5px;margin:0;" data-action="delDebt" data-id="${d.id}">🗑️</button></div>
+        </div>`).join('');
+      document.getElementById('cycles-list').innerHTML = data.inventoryCycles.length === 0 ? '<div style="color:var(--gray);text-align:center;padding:10px;">لا توجد جرودات سابقة</div>' : [...data.inventoryCycles].reverse().map((c, i) => `
+        <div class="list-item" style="flex-direction:column; align-items:flex-start;">
+          <div style="width:100%; display:flex; justify-content:space-between; margin-bottom:8px;">
+            <b style="color:var(--blue)">${escapeHTML(c.name)}</b>
+            <span style="font-size:11px; color:var(--gray);">${new Date(c.startTs).toLocaleDateString('ar-SA')} - ${new Date(c.endTs).toLocaleDateString('ar-SA')}</span>
+          </div>
+          <div style="width:100%; display:flex; justify-content:space-between; font-size:13px; background:var(--bg); padding:8px; border-radius:5px; box-sizing:border-box;">
+            <span style="color:var(--green)">د: ${fmt(c.inc,0)}</span>
+            <span style="color:var(--red)">ص: ${fmt(c.exp,0)}</span>
+            <span style="color:var(--blue)">ربح: ${fmt(c.net,0)}</span>
+          </div>
+          ${i === 0 ? `<button class="btn-outline" style="width:100%; margin-top:10px; border-color:var(--red); color:var(--red); padding:8px; font-size:14px;" data-action="undoCycle">تراجع عن آخر جرد ↩️</button>` : ''}
+        </div>
+      `).join('');
+      document.getElementById('cats-list').innerHTML = data.categories.map(c => `
+        <div class="list-item">
+          <span>${escapeHTML(c)}</span>
+          <div style="display:flex; gap:5px;">
+            <button class="btn-outline" style="width:35px;padding:5px;margin:0;" data-action="editCat" data-name="${escapeHTML(c)}">✎</button>
+            <button class="btn-red" style="width:35px;padding:5px;margin:0;" data-action="delCat" data-name="${escapeHTML(c)}">🗑️</button>
+          </div>
+        </div>
+      `).join('');
+      
+      // ---------- تحديث وإعداد بيانات المحفظة ----------
+      let totalWallet = data.wallet.cash;
+      data.wallet.banks.forEach(b => totalWallet += b.balance);
+      if(document.getElementById('wallet-total')) document.getElementById('wallet-total').textContent = fmt(totalWallet);
+      if(document.getElementById('wallet-cash-bal')) document.getElementById('wallet-cash-bal').textContent = fmt(data.wallet.cash);
+
+      if(document.getElementById('wallet-banks-list')) {
+        document.getElementById('wallet-banks-list').innerHTML = data.wallet.banks.length === 0 ? '<div style="color:var(--gray);text-align:center;padding:10px;">لا توجد حسابات بنكية مضافة</div>' : data.wallet.banks.map(b => `
+          <div class="list-item" style="flex-wrap:wrap; gap:10px;">
+            <div style="flex:1; min-width:120px;">
+              <b>${escapeHTML(b.name)}</b><br>
+              <span dir="ltr" style="color:var(--green); font-size:18px;">${fmt(b.balance)}</span>
+            </div>
+            <div style="display:flex; gap:5px; align-items:center;">
+              <button class="btn-outline" style="width:auto;padding:5px 8px;margin:0;font-size:12px;" data-action="editBankName" data-id="${b.id}">الاسم ✎</button>
+              <button class="btn-outline" style="width:auto;padding:5px 8px;margin:0;font-size:12px;" data-action="editBankBal" data-id="${b.id}">الرصيد ✎</button>
+              <button class="btn-red" style="width:35px;padding:5px;margin:0;" data-action="delBank" data-id="${b.id}">🗑️</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      if(document.getElementById('deposit-bank')) {
+        let bOpts = data.wallet.banks.map(b => `<option value="${b.id}">${escapeHTML(b.name)}</option>`).join('');
+        document.getElementById('deposit-bank').innerHTML = bOpts || '<option value="">الرجاء إضافة بنوك أولاً</option>';
+      }
+
+      if(document.getElementById('transfer-from') && document.getElementById('transfer-to')) {
+        let opts = `<option value="cash">الكاش 💵</option>` + data.wallet.banks.map(b => `<option value="${b.id}">${escapeHTML(b.name)} 🏦</option>`).join('');
+        let prevFrom = document.getElementById('transfer-from').value;
+        let prevTo = document.getElementById('transfer-to').value;
+        document.getElementById('transfer-from').innerHTML = opts;
+        document.getElementById('transfer-to').innerHTML = opts;
+        if(prevFrom) document.getElementById('transfer-from').value = prevFrom;
+        if(prevTo) document.getElementById('transfer-to').value = prevTo;
+      }
+      // ----------------------------------------------------
+
+      if(window.currRep) renderReport(window.currRep, window.currRepStart, window.currRepEnd);
+    };
+
+    document.getElementById('tx-search').addEventListener('input', render);
+    document.getElementById('all-tx-sort').addEventListener('change', render);
+    const renderReport = (days, startD=null, endD=null) => {
+      window.currRep = days;
+      let cut = new Date(0); let endCut = new Date('2099-01-01');
+      if(days === 'custom' && startD && endD) {
+        cut = new Date(startD); cut.setHours(0,0,0,0);
+        endCut = new Date(endD); endCut.setHours(23,59,59,999);
+      } else if (days !== 'all') {
+        cut = new Date(); cut.setDate(cut.getDate() - days); cut.setHours(0,0,0,0);
+      }
+      let totalInc = 0, totalExp = 0, expByCategory = {}, daysData = {};
+      let loopDays = days === 'custom' ? Math.ceil((endCut - cut) / 86400000) : (days === 'all' ? 365 : days);
+      if(loopDays > 365) loopDays = 365;
+      for(let i=loopDays-1; i>=0; i--) {
+        let d = days === 'custom' ? new Date(endCut) : new Date();
+        d.setDate(d.getDate() - i);
+        let dStr = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+        daysData[dStr] = { inc: 0, exp: 0 };
+      }
+      data.transactions.forEach(t => {
+        let tDate = new Date(t.date);
+        if(tDate >= cut && tDate <= endCut) {
+          if(t.type.includes('income')) { totalInc += t.amount; if(daysData[t.date]) daysData[t.date].inc += t.amount; }
+          else { totalExp += t.amount; expByCategory[t.category] = (expByCategory[t.category] || 0) + t.amount; if(daysData[t.date]) daysData[t.date].exp += t.amount; }
+        }
+      });
+      let net = totalInc - totalExp;
+      document.getElementById('report-net').textContent = fmt(net);
+      if(document.getElementById('report-total-inc')) document.getElementById('report-total-inc').textContent = fmt(totalInc);
+      document.getElementById('report-net').style.color = net >= 0 ? 'var(--green)' : 'var(--red)';
+      window.currRepStart = startD;
+      window.currRepEnd = endD;
+      let pieColors = ['#e74c3c', '#9b59b6', '#f1c40f', '#e67e22', '#1abc9c', '#34495e', '#7f8c8d'];
+      let chartType = document.getElementById('report-chart-type').value;
+      let container = document.getElementById('dynamic-chart-container');
+      container.innerHTML = '';
+      if (chartType === 'pie-cat') {
+        let gradArr = [], legendArr = [], currPct = 0, colorIdx = 0;
+        Object.entries(expByCategory).sort((a,b)=>b[1]-a[1]).forEach(([cat, amt]) => {
+          let pct = (amt / totalExp) * 100;
+          let color = pieColors[colorIdx % pieColors.length]; colorIdx++;
+          gradArr.push(`${color} ${currPct}% ${currPct + pct}%`);
+          legendArr.push(`<div class="legend-item"><div class="legend-color" style="background:${color}"></div>${escapeHTML(cat)}: ${fmt(amt)} (${pct.toFixed(1)}%)</div>`);
+          currPct += pct;
+        });
+        container.innerHTML = `
+          <div class="pie-container" style="display:flex; justify-content:space-around; align-items:center;">
+            <div class="pie-chart" style="width:120px; height:120px; border-radius:50%; background: ${totalExp > 0 ? `conic-gradient(${gradArr.join(', ')})` : '#ecf0f1'}"></div>
+            <div class="pie-legend" style="font-size:12px; display:flex; flex-direction:column; gap:5px;">${totalExp > 0 ? legendArr.join('') : '<div style="color:var(--gray);">لا توجد مصروفات</div>'}</div>
+          </div>`;
+      }
+      else if (chartType === 'bar-cat') {
+        if(totalExp === 0) { container.innerHTML = '<div style="text-align:center;color:var(--gray);padding:20px;">لا توجد مصروفات</div>'; }
+        else {
+          let maxAmt = Math.max(...Object.values(expByCategory));
+          let barsHtml = Object.entries(expByCategory).sort((a,b)=>b[1]-a[1]).map(([cat, amt], i) => {
+            let hPct = (amt / maxAmt) * 100;
+            let color = pieColors[i % pieColors.length];
+            return `<div style="display:flex; flex-direction:column; align-items:center; flex:1;">
+                      <div style="font-size:10px; color:var(--gray); margin-bottom:2px;">${fmt(amt,0)}</div>
+                      <div style="width:20px; height:100px; background:var(--light-gray); border-radius:4px 4px 0 0; position:relative; display:flex; align-items:flex-end;">
+                        <div style="width:100%; height:${hPct}%; background:${color}; border-radius:4px 4px 0 0;"></div>
+                      </div>
+                      <div style="font-size:10px; margin-top:5px; text-align:center; word-break:break-word;">${escapeHTML(cat)}</div>
+                    </div>`;
+          }).join('');
+          container.innerHTML = `<div style="display:flex; justify-content:space-around; align-items:flex-end; height:150px; padding-top:20px;">${barsHtml}</div>`;
+        }
+      }
+      else if (chartType === 'line-trend') {
+        let dates = Object.keys(daysData).sort();
+        if(dates.length < 2) { container.innerHTML = '<div style="text-align:center;color:var(--gray);padding:20px;">لا توجد بيانات كافية للرسم الخطي</div>'; }
+        else {
+          let maxVal = Math.max(1, ...dates.map(d => Math.max(daysData[d].inc, daysData[d].exp)));
+          let w = 300, h = 100, stepX = w / (dates.length - 1);
+          const getPoints = (type) => dates.map((d, i) => `${i * stepX},${h - (daysData[d][type] / maxVal * h)}`).join(' ');
+          container.innerHTML = `
+            <svg viewBox="0 0 300 100" style="width:100%; height:120px; overflow:visible; margin-top:10px;">
+              <polyline fill="none" stroke="#2ecc71" stroke-width="3" points="${getPoints('inc')}" stroke-linejoin="round" />
+              <polyline fill="none" stroke="#e74c3c" stroke-width="3" points="${getPoints('exp')}" stroke-linejoin="round" />
+            </svg>
+            <div style="display:flex; justify-content:center; gap:15px; font-size:12px; margin-top:15px;">
+              <span><b style="color:var(--green)">—</b> الدخل</span>
+              <span><b style="color:var(--red)">—</b> الصرف</span>
+            </div>`;
+        }
+      }
+      else if (chartType === 'bar-trend') {
+        let dates = Object.keys(daysData).sort();
+        if(dates.length === 0) { container.innerHTML = '<div style="text-align:center;color:var(--gray);padding:20px;">لا توجد بيانات</div>'; }
+        else {
+          let maxVal = Math.max(1, ...dates.map(d => Math.max(daysData[d].inc, daysData[d].exp)));
+          let displayDates = dates.slice(-14);
+          let barsHtml = displayDates.map(d => {
+            let hInc = (daysData[d].inc / maxVal) * 100;
+            let hExp = (daysData[d].exp / maxVal) * 100;
+            let dayNum = new Date(d).getDate();
+            return `
+              <div style="display:flex; flex-direction:column; align-items:center; flex:1;">
+                <div style="display:flex; gap:2px; height:100px; align-items:flex-end;">
+                  <div style="width:6px; height:${hInc}%; background:var(--green); border-radius:2px 2px 0 0;"></div>
+                  <div style="width:6px; height:${hExp}%; background:var(--red); border-radius:2px 2px 0 0;"></div>
+                </div>
+                <div style="font-size:10px; margin-top:5px; color:var(--gray)">${dayNum}</div>
+              </div>`;
+          }).join('');
+          container.innerHTML = `
+            <div style="display:flex; justify-content:space-around; align-items:flex-end; height:130px; padding-top:10px;">${barsHtml}</div>
+            <div style="display:flex; justify-content:center; gap:15px; font-size:12px; margin-top:15px;">
+              <span><b style="color:var(--green)">■</b> الدخل</span>
+              <span><b style="color:var(--red)">■</b> الصرف</span>
+            </div>`;
+        }
+      }
+    };
+    document.getElementById('report-chart-type').addEventListener('change', () => {
+      if(window.currRep) renderReport(window.currRep, window.currRepStart, window.currRepEnd);
+    });
+    
+    document.addEventListener('click', e => {
+      let t = e.target.closest('[data-action]'); if(!t) return;
+      let act = t.dataset.action; let id = t.dataset.id;
+      
+      if(act === 'nav') { 
+        document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden')); 
+        document.getElementById(t.dataset.target).classList.remove('hidden'); 
+        document.querySelectorAll('.nav-bar button').forEach(b=>b.classList.remove('active')); 
+        t.classList.add('active'); 
+        if(t.dataset.target==='page-reports') renderReport(30); 
+        window.scrollTo(0,0); 
+      }
+      else if(act === 'toggleTheme') { isDarkMode = !isDarkMode; localStorage.setItem('towTruckTheme', isDarkMode ? 'dark' : 'light'); applyTheme(isDarkMode); }
+      else if(act === 'setAmt') { document.getElementById('tx-amount').value = t.dataset.val; }
+      else if(act === 'backup') {
+        let blob = new Blob([JSON.stringify(data)], {type: 'application/json'});
+        let a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `TowTruck_Backup_${getToday()}.json`; a.click();
+      }
+      else if(act === 'restoreClick') { if(confirm('استعادة البيانات ستمسح كل بياناتك الحالية وتستبدلها بالملف. هل أنت متأكد؟')) document.getElementById('restore-file').click(); }
+      else if(act === 'closeInventory') {
+        let name = prompt('أدخل اسماً لهذا الجرد (مثلاً: الأسبوع الأول من مارس):');
+        if(name === null) return;
+        let invTs = data.inventoryTs || 0;
+        let activeTx = data.transactions.filter(x => (x.timestamp || new Date(x.date).getTime()) >= invTs);
+        const inc = activeTx.filter(x=>x.type.includes('income')).reduce((s,x)=>s+x.amount, 0);
+        const exp = activeTx.filter(x=>x.type==='expense').reduce((s,x)=>s+x.amount, 0);
+        let now = Date.now();
+        data.inventoryCycles.push({ id: genId(), name: name || 'جرد ' + getToday(), startTs: invTs, endTs: now, inc: inc, exp: exp, net: inc - exp });
+        data.inventoryTs = now;
+        save();
+        alert('تم إقفال الجرد بنجاح، يمكنك مراجعته في قسم الإعدادات.');
+      }
+      else if(act === 'undoCycle') {
+        if(confirm('هل أنت متأكد من التراجع عن هذا الجرد؟\nستعود أرقامه إلى الدورة الحالية المفتوحة وسيتم مسحه من الأرشيف.')) {
+          let lastCycle = data.inventoryCycles.pop();
+          if(lastCycle) { data.inventoryTs = lastCycle.startTs; save(); alert('تم التراجع بنجاح.'); }
+        }
+      }
+      else if(act === 'saveTarget') {
+        let tAmt = parseNum(document.getElementById('target-amount').value);
+        data.target = tAmt;
+        save();
+        alert('تم حفظ الهدف بنجاح! سيظهر في الشاشة الرئيسية.');
+      }
+      else if(act === 'addCatSetting') {
+        let c = document.getElementById('new-cat-setting').value.trim();
+        if(c && !data.categories.includes(c)) { data.categories.push(c); document.getElementById('new-cat-setting').value=''; save(); }
+      }
+      else if(act === 'editCat') {
+        let oldName = t.dataset.name;
+        let newName = prompt('تعديل اسم التصنيف:', oldName);
+        if(newName && newName.trim() !== '' && !data.categories.includes(newName)) {
+          data.categories = data.categories.map(c => c === oldName ? newName : c);
+          data.transactions.forEach(tx => { if(tx.category === oldName) tx.category = newName; });
+          save();
+        }
+      }
+      else if(act === 'delCat') {
+        let name = t.dataset.name;
+        if(data.categories.length <= 1) return alert('يجب أن يكون هناك تصنيف واحد على الأقل.');
+        let isUsed = data.transactions.some(tx => tx.category === name);
+        if(isUsed) { if(!confirm(`التصنيف "${name}" مستخدم في العمليات. حذفه من القائمة لن يحذف العمليات السابقة. هل أنت متأكد؟`)) return; }
+        else { if(!confirm(`تأكيد حذف تصنيف: ${name}؟`)) return; }
+        data.categories = data.categories.filter(c => c !== name); save();
+      }
+      else if(act === 'exportCSV') {
+        let csv = '\uFEFF';
+        csv += "التاريخ,الوقت,النوع,التصنيف,المبلغ,الملاحظة\n";
+        let sorted = [...data.transactions].sort((a,b)=> (b.timestamp||0) - (a.timestamp||0));
+        sorted.forEach(x => {
+          let typeStr = x.type.includes('income') ? (x.type==='income_bank'?'دخل بنكي':(x.type==='income_cash'?'دخل كاش':'دخل')) : 'مصروف';
+          let timeStr = x.timestamp ? formatTime(x.timestamp) : '';
+          csv += `${x.date},${timeStr},${typeStr},${escapeHTML(x.category)},${x.amount},"${escapeHTML(x.note).replace(/"/g, '""')}"\n`;
+        });
+        let blob = new Blob([csv], {type: 'text/csv;charset=utf-8;'});
+        let a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `حركات_السطحة_${getToday()}.csv`; a.click();
+      }
+      else if(act === 'filterDist') {
+        window.distStart = document.getElementById('dist-start-date').value;
+        window.distEnd = document.getElementById('dist-end-date').value;
+        render();
+      }
+      else if(act === 'clearDistFilter') {
+        window.distStart = null; window.distEnd = null;
+        document.getElementById('dist-start-date').value = '';
+        document.getElementById('dist-end-date').value = '';
+        render();
+      }
+      else if(act === 'report-custom') {
+        let s = document.getElementById('report-start-date').value;
+        let e = document.getElementById('report-end-date').value;
+        if(s && e) renderReport('custom', s, e);
+      }
+      else if(act === 'report') { document.querySelectorAll('[data-action="report"]').forEach(b=>b.classList.replace('btn-green','btn-blue')); t.classList.replace('btn-blue','btn-green'); renderReport(parseInt(t.dataset.days)); }
+      else if(act === 'addTx') {
+        let amt = parseNum(document.getElementById('tx-amount').value); if(amt<=0) return alert('أدخل مبلغ صحيح');
+        let dateVal = document.getElementById('tx-date').value || getToday(); let now = new Date();
+        let ts = new Date(`${dateVal}T${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:00`).getTime();
+        if(isNaN(ts)) ts = Date.now();
+        data.transactions.push({ id: genId(), type: t.dataset.type, amount: amt, date: dateVal, timestamp: ts, category: t.dataset.type.includes('income') ? (t.dataset.type==='income_bank'?'دخل بنكي':(t.dataset.type==='income_cash'?'دخل كاش':'دخل')) : document.getElementById('tx-category').value, note: document.getElementById('tx-note').value });
+        document.getElementById('tx-amount').value = ''; document.getElementById('tx-note').value = ''; save();
+      }
+      else if(act === 'addCategory') { let c = prompt('اسم التصنيف الجديد:'); if(c && !data.categories.includes(c)) { data.categories.push(c); save(); } }
+      else if(act === 'delTx') { if(confirm('تأكيد الحذف؟')) { data.transactions = data.transactions.filter(x=>x.id!==id); save(); } }
+      else if(act === 'editTx') {
+        let tx = data.transactions.find(x=>x.id===id); if(!tx) return;
+        let nAmt = prompt('تعديل المبلغ:', tx.amount); if(nAmt!==null && parseNum(nAmt)>0) tx.amount = parseNum(nAmt);
+        let nNote = prompt('تعديل الملاحظة:', tx.note); if(nNote!==null) tx.note = nNote;
+        save();
+      }
+      else if(act === 'addPerson') { let p = document.getElementById('new-person').value.trim(); if(p && !data.people.includes(p)) { data.people.push(p); document.getElementById('new-person').value=''; save(); } }
+      else if(act === 'delPerson') {
+        let name = t.dataset.name; let hasDist = data.distributions.some(d => d.person === name);
+        if(hasDist) { if(!confirm(`هذا الشخص (${escapeHTML(name)}) لديه سجل أرباح. حذفه قد يؤدي إلى فقدان التتبع المالي الخاص به. هل أنت متأكد؟`)) return; }
+        else { if(!confirm(`تأكيد حذف: ${escapeHTML(name)}؟`)) return; }
+        data.people = data.people.filter(p=>p!==name); save();
+      }
+      else if(act === 'addDist') {
+        let amt = parseNum(document.getElementById('dist-amount').value); if(amt<=0) return alert('أدخل مبلغ صحيح');
+        let person = document.getElementById('dist-person-select').value;
+        let personDebts = data.debts.filter(d => d.party === person && !d.paid && d.type === 'owed_to_me');
+        let totalDebt = personDebts.reduce((s,d) => s + d.amount, 0);
+        let note = document.getElementById('dist-note').value;
+        if (totalDebt > 0) {
+          if(confirm(`تنبيه: ${escapeHTML(person)} مدين لك بمبلغ (${totalDebt} ريال) في قائمة الديون.\nهل تريد خصم هذا الدين من التوزيع وتسويته تلقائياً؟`)) {
+            personDebts.forEach(d => d.paid = true);
+            let deductAmt = Math.min(amt, totalDebt);
+            note = note ? `${note} (تم خصم دين: ${deductAmt})` : `تم خصم دين: ${deductAmt}`;
+            data.transactions.push({ id: genId(), type: 'income_cash', amount: deductAmt, date: getToday(), timestamp: Date.now(), category: 'دخل كاش', note: `تحصيل دين تلقائي من توزيع أرباح: ${person}` });
+            amt = Math.max(0, amt - deductAmt);
+            alert(`تم خصم ${deductAmt} ريال من التوزيع وتسديد ديونه.\nالمبلغ المتبقي لتسليمه نقداً: ${amt} ريال`);
+          }
+        }
+        data.distributions.push({ id: genId(), person: person, amount: amt, date: document.getElementById('dist-date').value || getToday(), timestamp: Date.now(), note: note });
+        document.getElementById('dist-amount').value=''; document.getElementById('dist-note').value=''; save();
+      }
+      else if(act === 'editDist') { let d = data.distributions.find(x=>x.id===id); if(d) { let n = prompt('تعديل المبلغ:', d.amount); if(n!==null && parseNum(n)>0) { d.amount = parseNum(n); d.note = prompt('تعديل الملاحظة:', d.note)||d.note; save(); } } }
+      else if(act === 'delDist') { if(confirm('حذف التوزيع وإرجاع المبلغ للصافي؟')) { data.distributions = data.distributions.filter(x=>x.id!==id); save(); } }
+      else if(act === 'addDebt') {
+        let amt = parseNum(document.getElementById('debt-amount').value), party = document.getElementById('debt-party').value.trim();
+        if(amt<=0 || !party) return alert('تأكد من إدخال المبلغ والطرف الآخر');
+        data.debts.push({ id: genId(), type: document.getElementById('debt-type').value, party: party, amount: amt, date: document.getElementById('debt-date').value || getToday(), note: document.getElementById('debt-note').value, paid: false });
+        document.getElementById('debt-amount').value=''; document.getElementById('debt-party').value=''; document.getElementById('debt-note').value=''; save();
+      }
+      else if(act === 'toggleDebt') { 
+        let d = data.debts.find(x=>x.id===id); 
+        if(d) { 
+          if(!d.paid && d.type === 'owed_to_me') {
+            if(confirm(`هل تريد تسجيل مبلغ (${d.amount}) كـ "دخل" في سجل العمليات ليضاف إلى أرباحك الحالية؟`)) {
+              data.transactions.push({ id: genId(), type: 'income_cash', amount: d.amount, date: getToday(), timestamp: Date.now(), category: 'دخل كاش', note: `تحصيل دين: ${d.party}` });
+            }
+          }
+          d.paid = !d.paid; 
+          save(); 
+        } 
+      }
+      else if(act === 'editDebt') { let d = data.debts.find(x=>x.id===id); if(d) { let n = prompt('تعديل المبلغ:', d.amount); if(n!==null && parseNum(n)>0) { d.amount = parseNum(n); d.note = prompt('تعديل الملاحظة:', d.note)||d.note; save(); } } }
+      else if(act === 'delDebt') { if(confirm('تأكيد حذف الدين نهائياً؟')) { data.debts = data.debts.filter(x=>x.id!==id); save(); } }
+      
+      // ----------- دوال المحفظة -----------
+      else if(act === 'editCashBal') {
+        let n = prompt('أدخل الرصيد الفعلي الحالي للكاش (النقود الورقية):', data.wallet.cash);
+        if(n !== null && !isNaN(parseNum(n))) { data.wallet.cash = parseNum(n); save(); }
+      }
+      else if(act === 'toggleDepositForm') {
+        let frm = document.getElementById('deposit-form');
+        frm.classList.toggle('hidden');
+        if(!frm.classList.contains('hidden') && data.wallet.banks.length > 0) document.getElementById('deposit-amount').focus();
+        if(data.wallet.banks.length === 0) { alert('الرجاء إضافة حساب بنكي أولاً من قسم حسابات البنوك.'); frm.classList.add('hidden'); }
+      }
+      else if(act === 'execDeposit') {
+        let bankId = document.getElementById('deposit-bank').value;
+        let amt = parseNum(document.getElementById('deposit-amount').value);
+        if(!bankId) return alert('الرجاء اختيار البنك');
+        if(amt <= 0) return alert('الرجاء إدخال مبلغ صحيح للإيداع');
+        if(amt > data.wallet.cash) {
+          if(!confirm('المبلغ المدخل أكبر من رصيد الكاش المتوفر حالياً! هل تريد المتابعة والسماح بظهور الكاش بالسالب؟')) return;
+        }
+        let b = data.wallet.banks.find(x => x.id === bankId);
+        if(b) {
+          data.wallet.cash -= amt;
+          b.balance += amt;
+          document.getElementById('deposit-amount').value = '';
+          document.getElementById('deposit-form').classList.add('hidden');
+          save();
+          alert('تم الإيداع وتحديث الأرصدة بنجاح!');
+        }
+      }
+      else if(act === 'addBank') {
+        let name = document.getElementById('new-bank-name').value.trim();
+        if(name) {
+          data.wallet.banks.push({ id: genId(), name: name, balance: 0 });
+          document.getElementById('new-bank-name').value = '';
+          save();
+        }
+      }
+      else if(act === 'delBank') {
+        let b = data.wallet.banks.find(x => x.id === id);
+        if(b && b.balance !== 0) {
+           if(!confirm(`تنبيه: هذا البنك يحتوي على رصيد (${b.balance}). حذفه سيؤدي لفقدان هذا الرصيد من المجموع الكلي. هل أنت متأكد؟`)) return;
+        } else if(!confirm('هل أنت متأكد من حذف هذا البنك من المحفظة؟')) return;
+        data.wallet.banks = data.wallet.banks.filter(x => x.id !== id);
+        save();
+      }
+      else if(act === 'editBankName') {
+        let b = data.wallet.banks.find(x => x.id === id);
+        if(b) {
+          let n = prompt('تعديل اسم البنك:', b.name);
+          if(n !== null && n.trim() !== '') { b.name = n.trim(); save(); }
+        }
+      }
+      else if(act === 'editBankBal') {
+        let b = data.wallet.banks.find(x => x.id === id);
+        if(b) {
+          let n = prompt('أدخل الرصيد الفعلي لهذا البنك الآن:', b.balance);
+          if(n !== null && !isNaN(parseNum(n))) { b.balance = parseNum(n); save(); }
+        }
+      }
+      else if(act === 'execTransfer') {
+        let fromId = document.getElementById('transfer-from').value;
+        let toId = document.getElementById('transfer-to').value;
+        let amt = parseNum(document.getElementById('transfer-amount').value);
+
+        if(fromId === toId) return alert('لا يمكن التحويل لنفس الحساب!');
+        if(amt <= 0) return alert('الرجاء إدخال مبلغ صحيح');
+
+        let fromBal = fromId === 'cash' ? data.wallet.cash : data.wallet.banks.find(b => b.id === fromId)?.balance || 0;
+        if(amt > fromBal) {
+          if(!confirm('المبلغ المراد تحويله أكبر من الرصيد المتوفر في حساب المصدر! هل تريد المتابعة بالسالب؟')) return;
+        }
+
+        // خصم من المصدر
+        if(fromId === 'cash') data.wallet.cash -= amt;
+        else { let b = data.wallet.banks.find(x=>x.id===fromId); if(b) b.balance -= amt; }
+
+        // إضافة للوجهة
+        if(toId === 'cash') data.wallet.cash += amt;
+        else { let b = data.wallet.banks.find(x=>x.id===toId); if(b) b.balance += amt; }
+
+        document.getElementById('transfer-amount').value = '';
+        save();
+        alert('تم التحويل وتحديث الأرصدة بنجاح!');
+      }
+      // ------------------------------------
+    });
+
+    document.getElementById('restore-file').addEventListener('change', e => {
+      let file = e.target.files[0]; if(!file) return;
+      let reader = new FileReader();
+      reader.onload = e => { try { data = JSON.parse(e.target.result); save(); alert('تمت الاستعادة بنجاح'); } catch(err) { alert('ملف غير صالح'); } };
+      reader.readAsText(file);
+    });
+
+    render();
+  </script>
+</body>
+</html>
